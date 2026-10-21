@@ -4,6 +4,8 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { Intro } from './components/Intro';
+import { ScrollProgress } from './components/ScrollProgress';
 
 // Pages
 import { Home } from './pages/Home';
@@ -20,6 +22,8 @@ export const App = () => {
       {/* Utility hooks & listeners */}
       <ScrollToTop />
       <CustomCursor />
+      <ScrollProgress />
+      <Intro />
 
       {/* Global Shared Header */}
       <Navbar />

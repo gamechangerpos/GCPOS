@@ -19,6 +19,36 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Motion switch. Runs before first paint so the page never flashes visible
+         and then hides. It does nothing for visitors who prefer reduced motion,
+         so they (and anything that can't run scripts) always get the full page.
+           html.motion-ok      -> scroll / entrance animations are allowed
+           data-intro=playing  -> hero waits for the opening sequence (home page only)
+           data-intro-overlay  -> show the opening curtain (once per browser session) -->
+    <script>
+      (function () {
+        var html = document.documentElement;
+        var reduce = false;
+        try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+        if (reduce) return;
+        html.classList.add('motion-ok');
+        if (location.pathname !== '/') return;
+        html.setAttribute('data-intro', 'playing');
+        var seen = false;
+        try { seen = sessionStorage.getItem('gc-intro-seen') === '1'; } catch (e) {}
+        if (!seen) html.setAttribute('data-intro-overlay', '');
+        // Safety net: if the app ever fails to start the sequence, never leave the page hidden.
+        setTimeout(function () {
+          if (html.getAttribute('data-intro') === 'playing') {
+            html.removeAttribute('data-intro-overlay');
+            html.setAttribute('data-intro', 'done');
+            html.style.overflow = '';
+            window.dispatchEvent(new Event('gc:intro-done'));
+          }
+        }, 6000);
+      })();
+    </script>
 </head>
 <body>
     <div id="root"></div>

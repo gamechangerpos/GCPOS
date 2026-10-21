@@ -211,13 +211,13 @@ export const POSDemo = ({ interactive = true }) => {
                 <span style={{ fontSize: '0.65rem', color: '#7A2D3A', fontWeight: 600 }}>$28.4k Total</span>
               </div>
               <div className="pos-mini-chart">
-                <div className="pos-mini-bar" style={{ '--h': '40%' }}><span>Mon</span></div>
-                <div className="pos-mini-bar" style={{ '--h': '65%' }}><span>Tue</span></div>
-                <div className="pos-mini-bar" style={{ '--h': '55%' }}><span>Wed</span></div>
-                <div className="pos-mini-bar" style={{ '--h': '80%' }}><span>Thu</span></div>
-                <div className="pos-mini-bar" style={{ '--h': '70%' }}><span>Fri</span></div>
-                <div className="pos-mini-bar" style={{ '--h': '90%' }}><span>Sat</span></div>
-                <div className="pos-mini-bar pos-mini-bar--accent" style={{ '--h': '96%' }}><span>Sun</span></div>
+                <div className="pos-mini-bar" style={{ '--h': '40%', '--bi': 0 }}><span>Mon</span></div>
+                <div className="pos-mini-bar" style={{ '--h': '65%', '--bi': 1 }}><span>Tue</span></div>
+                <div className="pos-mini-bar" style={{ '--h': '55%', '--bi': 2 }}><span>Wed</span></div>
+                <div className="pos-mini-bar" style={{ '--h': '80%', '--bi': 3 }}><span>Thu</span></div>
+                <div className="pos-mini-bar" style={{ '--h': '70%', '--bi': 4 }}><span>Fri</span></div>
+                <div className="pos-mini-bar" style={{ '--h': '90%', '--bi': 5 }}><span>Sat</span></div>
+                <div className="pos-mini-bar pos-mini-bar--accent" style={{ '--h': '96%', '--bi': 6 }}><span>Sun</span></div>
               </div>
             </div>
           </div>
