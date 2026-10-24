@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { solutions } from '../data/solutions';
 import { POSDemo } from '../components/POSDemo';
 import { BassuDemo } from '../components/BassuDemo';
@@ -14,6 +15,8 @@ export const Solutions = () => {
   );
 
   const [activeInteractiveKey, setActiveInteractiveKey] = useState('pos');
+
+  useScrollReveal([activeInteractiveKey]);
 
   const interactiveOptions = [
     { key: 'pos', label: 'Retail & Multi-Location POS', category: 'Point of Sale' },
@@ -29,8 +32,16 @@ export const Solutions = () => {
       <section style={{ padding: '60px 0 40px' }}>
         <div className="container">
           <p className="section-label">SOLUTIONS & SERVICES</p>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '1.5rem', lineHeight: 1.1 }}>
-            Technology built around your business.
+          <h1 className="section-title rise is-in" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '1.5rem', lineHeight: 1.1 }}>
+            <span className="mask"><span className="in">Technology built</span></span>
+            <span className="mask serif"><span className="in hero-line--accent">
+              <span className="hl-wrap">
+                around your business.
+                <svg className="stroke" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M4 13 C 70 4, 150 18, 230 9 S 360 12, 396 5" />
+                </svg>
+              </span>
+            </span></span>
           </h1>
           <p style={{ fontSize: '1.1rem', color: '#6B6B6B', maxWidth: '640px', lineHeight: 1.7, fontWeight: 300 }}>
             Every business has an established pulse. Rather than forcing your team into generic commercial templates, we engineer systems that fit your exact daily operations.

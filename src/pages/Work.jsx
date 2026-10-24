@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { projects } from '../data/projects';
 import { POSDemo } from '../components/POSDemo';
 import { BassuDemo } from '../components/BassuDemo';
@@ -14,6 +15,8 @@ export const Work = () => {
   );
 
   const [activeCategory, setActiveCategory] = useState('all');
+
+  useScrollReveal([activeCategory]);
 
   const categories = [
     { id: 'all', label: 'All Systems' },
@@ -40,8 +43,16 @@ export const Work = () => {
       <section className="work-header" style={{ padding: '60px 0 40px' }}>
         <div className="container">
           <p className="section-label">SELECTED WORK & CASE STUDIES</p>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '1.5rem', lineHeight: 1.1 }}>
-            Built, not just promised.
+          <h1 className="section-title rise is-in" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '1.5rem', lineHeight: 1.1 }}>
+            <span className="mask"><span className="in">Built, not just</span></span>
+            <span className="mask serif"><span className="in hero-line--accent">
+              <span className="hl-wrap">
+                promised.
+                <svg className="stroke" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M4 13 C 70 4, 150 18, 230 9 S 360 12, 396 5" />
+                </svg>
+              </span>
+            </span></span>
           </h1>
           <p style={{ fontSize: '1.1rem', color: '#6B6B6B', maxWidth: '640px', lineHeight: 1.7, fontWeight: 300 }}>
             A selection of digital products, business systems, and web platforms engineered by GameChanger POS. Real software built around the way companies operate.

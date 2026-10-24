@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import { WorkFanShowcase } from '../components/WorkFanShowcase';
 import { POSDemo } from '../components/POSDemo';
 import { BassuDemo } from '../components/BassuDemo';
 import { UniteDemo } from '../components/UniteDemo';
@@ -11,6 +13,8 @@ export const Home = () => {
     'GameChanger POS — Software That Moves Your Business Forward',
     'We design and build point-of-sale systems, business management platforms, restaurant management, e-commerce stores, and custom software built around the way your business actually works.'
   );
+
+  useScrollReveal();
 
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
 
@@ -46,10 +50,17 @@ export const Home = () => {
         <div className="hero-content">
           <div className="hero-text">
             <p className="hero-label">SOFTWARE & DIGITAL SOLUTIONS</p>
-            <h1 className="hero-title">
-              <span className="hero-line">Software that</span>
-              <span className="hero-line">moves your business</span>
-              <span className="hero-line hero-line--accent">forward.</span>
+            <h1 className="hero-title rise is-in">
+              <span className="mask"><span className="in" style={{ '--d': '0.12s' }}>Software that</span></span>
+              <span className="mask"><span className="in" style={{ '--d': '0.26s' }}>moves your business</span></span>
+              <span className="mask serif"><span className="in hero-line--accent" style={{ '--d': '0.42s' }}>
+                <span className="hl-wrap">
+                  forward.
+                  <svg className="stroke" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+                    <path pathLength="1" d="M4 13 C 70 4, 150 18, 230 9 S 360 12, 396 5" />
+                  </svg>
+                </span>
+              </span></span>
             </h1>
             <p className="hero-description">
               We design and build point-of-sale systems, business management platforms, e-commerce stores, websites, and custom digital solutions — technology built around the way your business actually works.
@@ -98,11 +109,16 @@ export const Home = () => {
                 }}
               >
                 <div className="ui-panel">
+                  <div className="ui-scan-line" aria-hidden="true"></div>
                   <div className="ui-panel-header">
                     <span className="ui-dot ui-dot--red"></span>
                     <span className="ui-dot ui-dot--yellow"></span>
                     <span className="ui-dot ui-dot--green"></span>
                     <span className="ui-panel-title">GameChanger POS — Terminal 01</span>
+                    <div className="ui-panel-chip">
+                      <span className="ui-panel-chip-dot"></span>
+                      <span>Live Terminal</span>
+                    </div>
                   </div>
                   <div className="ui-panel-body">
                     <div className="ui-stat">
@@ -170,9 +186,9 @@ export const Home = () => {
       <section className="brand-statement" id="brand">
         <div className="container">
           <p className="brand-label">BUILT FOR REAL BUSINESS</p>
-          <h2 className="brand-title">
-            <span className="brand-line">Your business is unique.</span>
-            <span className="brand-line">Your software should be too.</span>
+          <h2 className="brand-title rise">
+            <span className="mask"><span className="in" style={{ '--d': '0.1s' }}>Your business is unique.</span></span>
+            <span className="mask serif"><span className="in hero-line--accent" style={{ '--d': '0.25s' }}>Your software should be too.</span></span>
           </h2>
         </div>
       </section>
@@ -284,12 +300,17 @@ export const Home = () => {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '2rem' }}>
             <div>
               <p className="section-label" style={{ marginBottom: '0.75rem' }}>SELECTED PROJECTS</p>
-              <h2 className="section-title" style={{ margin: 0 }}>Work that speaks for itself.</h2>
+              <h2 className="section-title rise" style={{ margin: 0 }}>
+                <span className="mask"><span className="in">Work that speaks for itself.</span></span>
+              </h2>
             </div>
             <Link to="/work" className="btn btn--secondary" style={{ padding: '10px 24px', fontSize: '0.68rem' }}>
               VIEW ALL WORK →
             </Link>
           </div>
+
+          {/* Signature Fanned Cards Showcase */}
+          <WorkFanShowcase />
         </div>
 
         {/* Project 01: GameChanger POS */}
@@ -383,39 +404,101 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Process Section */}
+      {/* Process Section with Connected Dynamic Timeline */}
       <section className="process" id="process">
         <div className="container">
-          <p className="section-label">HOW WE WORK</p>
-          <h2 className="section-title">From problem to solution.</h2>
-          <div className="process-steps">
-            <div className="process-step">
-              <div className="process-number">01</div>
-              <h4 className="process-step-title">Understand</h4>
-              <p className="process-step-desc">
-                We learn how your business functions daily, identify where friction occurs, and isolate what your software must accomplish.
+          <div className="process-layout-grid">
+            <div className="process-sticky-head rise">
+              <p className="section-label">HOW A PROJECT WORKS</p>
+              <h2 className="section-title">
+                <span className="mask"><span className="in">From problem to solution.</span></span>
+              </h2>
+              <p style={{ fontSize: '1.05rem', color: '#6B6B6B', maxWidth: '34ch', lineHeight: 1.6, fontWeight: 300, marginTop: '1rem' }}>
+                A disciplined, transparent progression where you evaluate and approve every stage before deployment.
               </p>
             </div>
-            <div className="process-step">
-              <div className="process-number">02</div>
-              <h4 className="process-step-title">Design</h4>
-              <p className="process-step-desc">
-                We design intuitive layouts around your operational flow — ensuring staff require minimal onboarding to work at full speed.
-              </p>
+
+            <div className="process-timeline" id="processTimeline">
+              <div className="process-step-item">
+                <span className="step-badge-n">1</span>
+                <h3>Understand & Isolate</h3>
+                <p>
+                  We learn how your business functions daily, identify where friction occurs, and isolate what your software must accomplish.
+                </p>
+              </div>
+
+              <div className="process-step-item">
+                <span className="step-badge-n">2</span>
+                <h3>Design & Prototype</h3>
+                <p>
+                  We design intuitive layouts around your operational flow — ensuring staff require minimal onboarding to work at full speed.
+                </p>
+              </div>
+
+              <div className="process-step-item">
+                <span className="step-badge-n">3</span>
+                <h3>Engineer & Validate</h3>
+                <p>
+                  We engineer reliable, fast, and secure software using clean modern web technologies that do exactly what you need.
+                </p>
+              </div>
+
+              <div className="process-step-item">
+                <span className="step-badge-n">4</span>
+                <h3>Launch, Train & Evolve</h3>
+                <p>
+                  We deploy your system seamlessly, ensure smooth staff transition, and remain available for ongoing optimization.
+                </p>
+              </div>
             </div>
-            <div className="process-step">
-              <div className="process-number">03</div>
-              <h4 className="process-step-title">Build</h4>
-              <p className="process-step-desc">
-                We engineer reliable, fast, and secure software using clean modern web technologies that do exactly what you need.
-              </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Support & Long-Term Care Panel */}
+      <section className="support" id="support">
+        <div className="container">
+          <div className="support-panel">
+            <div>
+              <p className="section-label" style={{ color: '#A3A8B5', marginBottom: '0.75rem' }}>LONG-TERM RELIABILITY</p>
+              <h2>
+                We don't disappear after launch.
+                <span className="serif">Software needs continuous care. We keep yours working.</span>
+              </h2>
             </div>
-            <div className="process-step">
-              <div className="process-number">04</div>
-              <h4 className="process-step-title">Launch & Evolve</h4>
-              <p className="process-step-desc">
-                We deploy your system seamlessly, ensure smooth staff transition, and remain available for ongoing optimization.
-              </p>
+            <div className="support-checks-col">
+              <ul className="support-checks">
+                <li>
+                  <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                    <path d="M4 11.5l4.5 4.5L18 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span>Proactive security patches and framework updates</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                    <path d="M4 11.5l4.5 4.5L18 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span>Automated cloud database backups and disaster recovery</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                    <path d="M4 11.5l4.5 4.5L18 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span>Rapid response fixes whenever an anomaly occurs</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                    <path d="M4 11.5l4.5 4.5L18 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span>Continuous iterative features and operational adjustments</span>
+                </li>
+              </ul>
+              <Link to="/start-a-project" className="btn btn--primary btn--large" style={{ marginTop: '28px', display: 'inline-flex' }}>
+                INQUIRE ABOUT SUPPORT
+                <svg className="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
             </div>
           </div>
         </div>
@@ -424,9 +507,18 @@ export const Home = () => {
       {/* Final Cinematic CTA */}
       <section className="final-cta" id="cta">
         <div className="container">
-          <h2 className="final-cta-title">
-            <span className="final-line">Have a business problem?</span>
-            <span className="final-line final-line--accent">Let's build the system around it.</span>
+          <h2 className="final-cta-title rise">
+            <span className="mask"><span className="in">Have a business problem?</span></span>
+            <span className="mask serif">
+              <span className="in hero-line--accent">
+                <span className="hl-wrap">
+                  Let's build the system around it.
+                  <svg className="stroke" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+                    <path pathLength="1" d="M4 13 C 70 4, 150 18, 230 9 S 360 12, 396 5" />
+                  </svg>
+                </span>
+              </span>
+            </span>
           </h2>
           <div className="final-cta-actions">
             <Link to="/start-a-project" className="btn btn--primary btn--large">

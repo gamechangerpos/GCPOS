@@ -4,6 +4,7 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { FloatingCTA } from './components/FloatingCTA';
 
 // Pages
 import { Home } from './pages/Home';
@@ -23,6 +24,9 @@ export const App = () => {
 
       {/* Global Shared Header */}
       <Navbar />
+
+      {/* Floating CTA for Mobile Viewports */}
+      <FloatingCTA />
 
       {/* Routed Views */}
       <div className="app-content-fade">

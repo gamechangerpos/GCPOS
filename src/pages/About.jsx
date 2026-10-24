@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export const About = () => {
   useSEO(
@@ -60,6 +61,8 @@ export const About = () => {
     }
   ];
 
+  useScrollReveal();
+
   return (
     <main style={{ paddingTop: '120px' }}>
       {/* Editorial Headline */}
@@ -67,6 +70,7 @@ export const About = () => {
         <div className="container">
           <p className="section-label">PHILOSOPHY & PURPOSE</p>
           <h1
+            className="rise is-in"
             style={{
               fontSize: 'clamp(2.5rem, 5.5vw, 4.5rem)',
               fontWeight: 300,
@@ -76,7 +80,15 @@ export const About = () => {
               marginBottom: '2.5rem'
             }}
           >
-            Technology should solve problems, not create more of them.
+            <span className="mask"><span className="in">Technology should solve problems,</span></span>
+            <span className="mask serif"><span className="in hero-line--accent">
+              <span className="hl-wrap">
+                not create more of them.
+                <svg className="stroke" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M4 13 C 70 4, 150 18, 230 9 S 360 12, 396 5" />
+                </svg>
+              </span>
+            </span></span>
           </h1>
 
           <p style={{ fontSize: '1.2rem', color: '#6B6B6B', lineHeight: 1.8, maxWidth: '680px', fontWeight: 300 }}>
