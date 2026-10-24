@@ -3,26 +3,26 @@ import { Link } from 'react-router-dom';
 
 export const Footer = () => {
   return (
-    <footer className="footer">
+    <footer className="foot" id="footer">
       <div className="container">
-        <div className="footer-inner">
-          <div className="footer-brand">
-            <Link to="/" className="footer-logo">
-              GAMECHANGER <span>POS</span>
-            </Link>
-            <p className="footer-tagline">Software that moves your business forward.</p>
+        <div className="footer-wrap">
+          <div>
+            <p className="brand-big">
+              GameChanger<em>POS</em>
+            </p>
+            <p className="tag">Smart software. Powerful business.</p>
           </div>
 
-          <div className="footer-links">
+          <nav className="footer-nav" aria-label="Footer Navigation">
             <Link to="/work">Work</Link>
             <Link to="/solutions">Solutions</Link>
             <Link to="/about">About</Link>
-            <Link to="/start-a-project">Start a Project</Link>
-          </div>
+            <Link to="/start-a-project">Start a project</Link>
+          </nav>
 
-          <div className="footer-bottom">
-            <span className="footer-domain">GameChangerPOS.online</span>
-            <span className="footer-copy">© {new Date().getFullYear()} GameChanger POS. All rights reserved.</span>
+          <div className="footer-legal">
+            <span>© {new Date().getFullYear()} GameChanger POS. All rights reserved.</span>
+            <span style={{ marginLeft: 'auto' }}>GameChangerPOS.online</span>
           </div>
         </div>
       </div>

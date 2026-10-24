@@ -8,7 +8,7 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 12);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -18,17 +18,26 @@ export const Navbar = () => {
   // Close mobile drawer when route changes
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    document.documentElement.classList.remove('menu-open');
   }, [location.pathname]);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle('menu-open', next);
+      return next;
+    });
+  };
 
   return (
     <>
-      <nav className={`nav ${isScrolled ? 'is-scrolled' : ''}`} id="nav">
+      <header className={`nav ${isScrolled ? 'is-scrolled' : ''}`} id="nav">
         <div className="nav-inner">
-          <Link to="/" className="nav-logo">
-            GAMECHANGER <span>POS</span>
+          <Link to="/" className="nav-logo" aria-label="GameChanger POS, home">
+            GameChanger<em>POS</em>
           </Link>
 
-          <div className="nav-links">
+          <nav className="nav-links" aria-label="Primary">
             <NavLink
               to="/work"
               className={({ isActive }) => `nav-link ${isActive ? 'nav-link--active' : ''}`}
@@ -52,60 +61,54 @@ export const Navbar = () => {
 
             <NavLink
               to="/start-a-project"
-              className={({ isActive }) =>
-                `nav-link nav-link--accent ${isActive ? 'nav-link--active-accent' : ''}`
-              }
+              className="btn btn--primary btn--sm"
+              style={{ marginLeft: '12px', textTransform: 'none' }}
             >
-              Start a Project
+              <span>Start a project</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </NavLink>
-          </div>
+          </nav>
 
           <button
-            className={`nav-toggle ${isMobileMenuOpen ? 'is-active' : ''}`}
-            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle Navigation Menu"
+            className={`menu-btn nav-toggle ${isMobileMenuOpen ? 'is-active' : ''}`}
+            onClick={toggleMobileMenu}
+            aria-expanded={isMobileMenuOpen}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             type="button"
           >
-            <span></span>
-            <span></span>
+            <i></i>
+            <i></i>
           </button>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile Navigation Drawer */}
-      <div className={`nav-mobile ${isMobileMenuOpen ? 'is-open' : ''}`} id="navMobile">
-        <div className="nav-mobile-inner">
-          <NavLink
-            to="/"
-            className={({ isActive }) => `nav-mobile-link ${isActive ? 'active' : ''}`}
-            end
-          >
+      {/* Full-screen Mobile Menu */}
+      <div className={`menu on-dark ${isMobileMenuOpen ? 'is-open' : ''}`} id="menu" aria-hidden={!isMobileMenuOpen}>
+        <nav aria-label="Mobile Navigation">
+          <NavLink to="/" style={{ '--n': 0 }} onClick={toggleMobileMenu}>
             Home
           </NavLink>
-          <NavLink
-            to="/work"
-            className={({ isActive }) => `nav-mobile-link ${isActive ? 'active' : ''}`}
-          >
+          <NavLink to="/work" style={{ '--n': 1 }} onClick={toggleMobileMenu}>
             Work
           </NavLink>
-          <NavLink
-            to="/solutions"
-            className={({ isActive }) => `nav-mobile-link ${isActive ? 'active' : ''}`}
-          >
+          <NavLink to="/solutions" style={{ '--n': 2 }} onClick={toggleMobileMenu}>
             Solutions
           </NavLink>
-          <NavLink
-            to="/about"
-            className={({ isActive }) => `nav-mobile-link ${isActive ? 'active' : ''}`}
-          >
+          <NavLink to="/about" style={{ '--n': 3 }} onClick={toggleMobileMenu}>
             About
           </NavLink>
-          <NavLink
-            to="/start-a-project"
-            className={({ isActive }) => `nav-mobile-link nav-mobile-link--accent ${isActive ? 'active' : ''}`}
-          >
-            Start a Project →
-          </NavLink>
+        </nav>
+
+        <div className="menu-foot">
+          <Link to="/start-a-project" className="btn btn--primary" onClick={toggleMobileMenu}>
+            <span>Start a project</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+          <p className="serif">Smart software. Powerful business.</p>
         </div>
       </div>
     </>
